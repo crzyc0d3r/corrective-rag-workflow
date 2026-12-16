@@ -1,9 +1,9 @@
-# corrective-rag-workflow
+# Corrective retrieval-augmented generation
 
-A minimal, fully offline implementation of **Corrective RAG (CRAG)** as an
-event-driven workflow: retrieve, *grade* every retrieved passage for
-relevance, keep only what passes, and fall back to web search when the local
-knowledge base can't answer — then generate from whichever context survived.
+Follow a corrective RAG workflow from retrieval through answer
+generation. It grades each passage for relevance, keeps the ones that
+pass and falls back to a simulated web search when the local knowledge
+base cannot answer. The demo runs offline.
 
 ## What it does and why
 
@@ -48,18 +48,7 @@ Paper: [Corrective Retrieval Augmented Generation
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Q[QueryEvent] --> R[retrieve<br/>TF-IDF vector index]
-    D[(Local docs)] --> R
-    R --> G[grade each passage<br/>relevant / irrelevant]
-    G --> RT{any relevant<br/>context kept?}
-    RT -->|yes| S[synthesize answer<br/>from local context]
-    RT -->|no| W[corrective web search<br/>mock or DuckDuckGo]
-    W --> S2[synthesize answer<br/>from web context]
-    S --> A[StopEvent: answer + sources]
-    S2 --> A
-```
+![Corrective retrieval-augmented generation · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
